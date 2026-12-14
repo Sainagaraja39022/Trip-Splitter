@@ -13,7 +13,7 @@ Trip Splitter tracks who paid for what on a trip and calculates how much each pe
 
 ## Use
 
-Open `trip_splitter.html` in a modern browser. No installation or internet connection is needed.
+Open `index.html` in a modern browser. No installation or internet connection is needed.
 Adding or removing a person recalculates all expense shares. Removing a person also removes
 any expenses they paid, after confirmation. Trip data is kept only on the current page and
 is cleared on reload.
