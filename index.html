@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -72,14 +72,14 @@
       <div>
         <div class="eyebrow">Good trips. Fair splits.</div>
         <h1>Trip Splitter<span style="color:#36a579">.</span></h1>
-        <p>Keep the memories, not the math. Split every expense with your group.</p>
+        <p>Keep the memories, not the maths. Split every expense with your group.</p>
       </div>
       <div class="badge">Equal splits, down to the paisa</div>
     </header>
 
     <section class="summary" aria-label="Trip summary">
       <div class="stat featured"><span class="stat-label">Total trip spend</span><strong class="stat-value" id="total">₹0.00</strong></div>
-      <div class="stat"><span class="stat-label">Travelers</span><strong class="stat-value" id="person-count">0</strong></div>
+      <div class="stat"><span class="stat-label">Travellers</span><strong class="stat-value" id="person-count">0</strong></div>
       <div class="stat"><span class="stat-label">Net balances</span><strong class="stat-value" id="net">₹0.00</strong></div>
     </section>
 
@@ -121,12 +121,12 @@
           <div class="card-heading"><h2 id="balances-heading">Balances</h2><span>Paid minus share</span></div>
           <ul id="balances-list" class="list"></ul>
           <p id="balances-empty" class="empty">Add people to see everyone's balance.</p>
-          <p class="footnote">Positive balances are owed money; negative balances owe money. Extra paise are distributed across the group.</p>
+          <p class="footnote">A positive balance means you will get money back; a negative balance means you need to pay. Extra paise are distributed across the group.</p>
         </section>
         <section class="card" aria-labelledby="settlements-heading">
           <div class="card-heading"><h2 id="settlements-heading">Settle up</h2><span>Who pays whom</span></div>
           <ul id="settlements-list" class="list settlement"></ul>
-          <p id="settlements-empty" class="empty">Nothing to settle yet. You're all square!</p>
+          <p id="settlements-empty" class="empty">Nothing to settle yet. Everyone is settled up!</p>
         </section>
         <p class="footnote">Expenses are split among everyone currently in the group. Adding or removing someone recalculates all shares. Your trip stays on this page and is cleared when you reload it.</p>
       </div>
@@ -240,7 +240,7 @@
         const item = element("li");
         const details = element("div");
         details.append(element("span", person.name, "item-title"));
-        details.append(element("span", balance > 0n ? "Gets back" : balance < 0n ? "Owes" : "All settled", "item-detail"));
+        details.append(element("span", balance > 0n ? "Gets back" : balance < 0n ? "Needs to pay" : "All settled", "item-detail"));
         item.append(details, element("span", money(balance), "amount " + (balance > 0n ? "positive" : balance < 0n ? "negative" : "")));
         $("balances-list").append(item);
         if (balance < 0n) debtors.push({ name: person.name, amount: -balance });
@@ -269,9 +269,13 @@
 
     $("person-form").addEventListener("submit", event => {
       event.preventDefault();
-      const name = $("person-name").value.trim();
+      const name = $("person-name").value.trim().normalize("NFC").replace(/ +/g, " ");
       if (!name) {
         $("person-error").textContent = "Enter a name.";
+        return;
+      }
+      if (!/^\p{L}[\p{L}\p{M}]*(?: \p{L}[\p{L}\p{M}]*)*$/u.test(name)) {
+        $("person-error").textContent = "Use only letters and spaces in a name.";
         return;
       }
       if (people.some(person => person.name.toLocaleLowerCase() === name.toLocaleLowerCase())) {
